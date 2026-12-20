@@ -1,12 +1,19 @@
-from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
+from pathlib import Path
 
-st.set_page_config(page_title="Motu Pyara Bubbu ❤️", page_icon="💗", layout="wide")
+st.set_page_config(page_title="For Kakali ♡", page_icon="💗", layout="wide", initial_sidebar_state="collapsed")
 
-html_path = Path(__file__).parent / "index.html"
-if not html_path.exists():
-    st.error("index.html is missing from the repository.")
+st.markdown("""
+<style>
+#MainMenu,footer,header,[data-testid="stToolbar"],[data-testid="stDecoration"]{visibility:hidden!important;height:0!important}
+.block-container{padding:0!important;max-width:100%!important}
+iframe{border:0!important}
+</style>
+""",unsafe_allow_html=True)
+
+page=Path(__file__).parent/"index.html"
+if page.exists():
+    components.html(page.read_text(encoding="utf-8"),height=4300,scrolling=True)
 else:
-    html = html_path.read_text(encoding="utf-8")
-    components.html(html, height=1800, scrolling=True)
+    st.error("index.html is missing.")
